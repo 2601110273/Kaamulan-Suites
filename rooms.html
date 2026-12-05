@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="fonts/fontawesome/css/all.css">
+  <link rel="stylesheet" href="css/style.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <title>Kaamulan Suites | Rooms</title>
+
+  <style>
+    html,
+    body {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      background-color: #F8F6F2 !important;
+      color: #1F1F1F;
+      padding-top: 0 !important;
+      margin: 0 !important;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    nav.navbar,
+    nav.navbar.bg-dark {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      background: #111111 !important;
+      background-color: #111111 !important;
+      z-index: 1030 !important;
+      padding: 0.65rem 1.5rem !important;
+    }
+
+    .navbar-brand {
+      display: flex !important;
+      align-items: center !important;
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-size: 1.5rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.5px;
+      margin-right: auto !important;
+    }
+
+    nav.navbar .navbar-brand img.navbar-logo {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      margin-right: 12px !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
+      display: inline-block !important;
+    }
+
+    .navbar-nav {
+      margin-left: auto !important;
+    }
+
+    .navbar-nav .nav-link {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 0.85rem !important;
+      font-weight: 500 !important;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-left: 20px;
+      padding-right: 0 !important;
+    }
+
+    .rooms-masthead {
+      background-color: #181818;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)), url('images/rooms-header.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 360px;
+      padding-top: 66px;
+      margin-top: 0 !important;
+      display: flex;
+      align-items: center;
+    }
+
+    .rooms-masthead h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: 1px;
+    }
+
+    /* Dark Anchor Banner */
+    .explore-banner {
+      background-color: #111111;
+      color: #ffffff;
+      padding: 3.5rem 1.5rem !important;
+      margin: 0 !important;
+      text-align: center;
+    }
+
+    .explore-banner h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+
+    .explore-banner p {
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .gold-rule {
+      width: 60px;
+      height: 2px;
+      background-color: #C59B27;
+      margin: 1rem auto 0;
+    }
+
+    /* Spacious Rooms Showcase */
+    .rooms-showcase {
+      background-color: #F8F6F2 !important;
+      padding: 4.5rem 1.5rem 3rem !important;
+    }
+
+    .rooms-showcase .container {
+      max-width: 1220px !important;
+    }
+
+    .room-card {
+      background-color: #FFFFFF !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07) !important;
+      margin-bottom: 3.5rem !important;
+      border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .room-card .room-card-body {
+      padding: 3.5rem 4rem !important;
+      box-sizing: border-box !important;
+    }
+
+    .room-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #A67C1E;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .room-card h2 {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      color: #161616 !important;
+      font-size: 2rem !important;
+      margin-bottom: 1.2rem !important;
+    }
+
+    .room-card p {
+      color: #4F4F4F !important;
+      font-size: 0.98rem !important;
+      line-height: 1.85 !important;
+      margin-bottom: 1.1rem !important;
+    }
+
+    .room-card p.lead {
+      color: #222222 !important;
+      font-size: 1.08rem !important;
+      line-height: 1.65 !important;
+    }
+
+    .room-card .room-img-col {
+      padding: 0 !important;
+    }
+
+    .room-card img {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 430px !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+
+    .amenity-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.75rem !important;
+      margin-bottom: 0 !important;
+    }
+
+    .amenity-pill {
+      background-color: #F4F1EA;
+      color: #333333;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .amenity-pill i {
+      color: #A67C1E;
+      margin-right: 0.45rem;
+    }
+
+    @media (min-width: 768px) {
+      #myTogglerNav {
+        display: flex !important;
+        width: 100%;
+      }
+    }
+
+    footer.page-footer {
+      background-color: #111111 !important;
+      color: #ffffff !important;
+      margin-top: 0 !important;
+    }
+
+    footer.page-footer a {
+      color: #ffffff !important;
+      margin-right: 15px;
+    }
+
+    @media (max-width: 767px) {
+      .rooms-masthead {
+        padding-top: 56px;
+        min-height: 280px;
+      }
+
+      nav.navbar,
+      nav.navbar.bg-dark {
+        padding: 0.5rem 1rem !important;
+      }
+
+      .navbar-brand {
+        font-size: 1.2rem !important;
+      }
+
+      nav.navbar .navbar-brand img.navbar-logo {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        margin-right: 8px !important;
+      }
+
+      #myTogglerNav {
+        display: flex !important;
+        width: auto !important;
+      }
+
+      .navbar-nav {
+        flex-direction: row !important;
+      }
+
+      .navbar-nav .nav-link {
+        font-size: 0.72rem !important;
+        letter-spacing: 0.8px;
+        margin-left: 10px !important;
+        padding: 0.25rem 0 !important;
+      }
+
+      .rooms-showcase {
+        padding: 2.5rem 1rem 1.5rem !important;
+      }
+
+      .room-card .room-card-body {
+        padding: 2.25rem 1.75rem !important;
+      }
+
+      .room-card h2 {
+        font-size: 1.65rem !important;
+      }
+
+      .room-card img {
+        min-height: 260px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar bg-dark navbar-dark navbar-expand-md fixed-top">
+    <div class="container-fluid px-0">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/suite logo.jpg" alt="Kaamulan Suites Logo" class="navbar-logo">
+        Kaamulan Suites
+      </a>
+
+      <div class="collapse navbar-collapse show" id="myTogglerNav">
+        <div class="navbar-nav ml-auto">
+          <a class="nav-item nav-link" href="index.html">Home</a>
+          <a class="nav-item nav-link active" href="rooms.html">Rooms</a>
+          <a class="nav-item nav-link" href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="masthead rooms-masthead">
+    <div class="container h-100">
+      <div class="row h-100 align-items-center">
+        <div class="col-12 text-center">
+          <h1 class="font-weight-light text-light">Rooms</h1>
+          <p class="lead text-light">We hope you’ll enjoy your stay</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="explore-banner">
+    <div class="container">
+      <h2>Explore Our Rooms</h2>
+      <p class="lead">Discover our thoughtfully designed rooms, each offering comfort, style, and a
+        memorable stay tailored to your needs.</p>
+      <div class="gold-rule"></div>
+    </div>
+  </section>
+
+  <main class="rooms-showcase">
+    <div class="container">
+
+      <!-- Room 1: VIP All Glass Room -->
+      <div class="room-card">
+        <div class="row no-gutters align-items-stretch">
+          <div class="col-md-6 d-flex flex-column justify-content-center room-card-body">
+            <span class="room-kicker">Signature Stay</span>
+            <h2>VIP All Glass Room</h2>
+            <p class="lead">
+              Experience modern luxury in a stylish all-glass space, designed
+              to create an elegant, bright, and unforgettable stay.
+            </p>
+            <p>
+              Step into a luxurious and modern space designed for comfort and
+              relaxation. The VIP All-Glass Room features an elegant glass-inspired
+              interior that creates a bright, spacious, and sophisticated
+              atmosphere—perfect for guests seeking a stylish and memorable stay.
+            </p>
+            <div class="amenity-pills">
+              <span class="amenity-pill"><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+              <span class="amenity-pill"><i class="fas fa-tv"></i> Smart TV</span>
+              <span class="amenity-pill"><i class="fas fa-parking"></i> Parking</span>
+            </div>
+          </div>
+          <div class="col-md-6 room-img-col">
+            <img src="images/beach.jpg" alt="VIP All Glass Room">
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 2: Family Room -->
+      <div class="room-card">
+        <div class="row no-gutters align-items-stretch">
+          <div class="col-md-6 order-md-2 d-flex flex-column justify-content-center room-card-body">
+            <span class="room-kicker">Group &amp; Family</span>
+            <h2>Family Room</h2>
+            <p>
+              Enjoy a spacious and welcoming retreat designed for families and groups. The Family Room offers a comfortable
+              setting where everyone can relax, unwind, and create memorable moments together during their stay.
+            </p>
+            <div class="amenity-pills">
+              <span class="amenity-pill"><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+              <span class="amenity-pill"><i class="fas fa-tv"></i> Smart TV</span>
+              <span class="amenity-pill"><i class="fas fa-parking"></i> Parking</span>
+            </div>
+          </div>
+          <div class="col-md-6 order-md-1 room-img-col">
+            <img src="images/dinning-room.jpg" alt="Family Room">
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 3: Dormitory Room -->
+      <div class="room-card">
+        <div class="row no-gutters align-items-stretch">
+          <div class="col-md-6 d-flex flex-column justify-content-center room-card-body">
+            <span class="room-kicker">Shared Comfort</span>
+            <h2>Dormitory Room</h2>
+            <p>
+              Enjoy a practical and comfortable shared space, ideal for groups, travelers, and budget-conscious guests. With
+              multiple sleeping areas and a welcoming atmosphere, it’s perfect for relaxing, connecting, and enjoying a
+              convenient stay.
+            </p>
+            <div class="amenity-pills">
+              <span class="amenity-pill"><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+              <span class="amenity-pill"><i class="fas fa-tv"></i> Smart TV</span>
+              <span class="amenity-pill"><i class="fas fa-parking"></i> Parking</span>
+            </div>
+          </div>
+          <div class="col-md-6 room-img-col">
+            <img src="images/signature-purple.jpg" alt="Dormitory Room">
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 4: Standard Double Room -->
+      <div class="room-card">
+        <div class="row no-gutters align-items-stretch">
+          <div class="col-md-6 order-md-2 d-flex flex-column justify-content-center room-card-body">
+            <span class="room-kicker">Cozy &amp; Practical</span>
+            <h2>Standard Double Room</h2>
+            <p>
+              Enjoy a cozy and inviting space featuring two comfortable beds, perfect for couples, friends, or small groups.
+              Designed for a relaxing stay, the room offers a practical setting where guests can rest and feel at home.
+            </p>
+            <div class="amenity-pills">
+              <span class="amenity-pill"><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+              <span class="amenity-pill"><i class="fas fa-tv"></i> Smart TV</span>
+              <span class="amenity-pill"><i class="fas fa-parking"></i> Parking</span>
+            </div>
+          </div>
+          <div class="col-md-6 order-md-1 room-img-col">
+            <img src="images/rooms-header.jpg" alt="Standard Double Room">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="page-footer font-small text-center text-md-left">
+    <div class="container py-5">
+      <div class="row">
+
+        <div class="col-md-4 mx-auto">
+          <h3 class="font-weight-bold text-uppercase mt-3 mb-4">Address</h3>
+          <div>
+            <p>Abello-Tabios Street</p>
+            <p>Malaybalay, Bukidnon, Philippines</p>
+            <a href="contact.html"><small>Get direction</small></a>
+          </div>
+        </div>
+
+        <hr class="clearfix w-100 d-md-none">
+
+        <div class="col-md-4 mx-auto">
+          <h3 class="font-weight-bold text-uppercase mt-3 mb-4">Reservation</h3>
+          <div>
+            <p>Phone: 0917 144 8467</p>
+            <p>Email: kaamulansuites@gmail.com</p>
+          </div>
+        </div>
+
+        <hr class="clearfix w-100 d-md-none">
+
+        <div class="col-md-4 mx-auto">
+          <h3 class="font-weight-bold text-uppercase mt-3 mb-4">Follow Us</h3>
+
+          <div class="icons d-flex justify-content-center justify-content-md-start mx-5 mx-md-0">
+            <a href="https://www.facebook.com/mykaamulansuites" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="fab fa-facebook-square fa-lg"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

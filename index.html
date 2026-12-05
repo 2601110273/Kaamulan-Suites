@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="fonts/fontawesome/css/all.css">
+  <link rel="stylesheet" href="css/style.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <title>Kaamulan Suites | Home</title>
+
+  <style>
+    html,
+    body {
+      height: auto !important;
+      min-height: 100vh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      color: #1F1F1F;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      padding-top: 0 !important;
+    }
+
+    #bg-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("images/background.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1;
+      transform: scale(1.06);
+
+      animation: blurOnScroll linear forwards;
+      animation-timeline: scroll(root);
+      animation-range: 0vh 80vh;
+    }
+
+    @keyframes blurOnScroll {
+      from {
+        filter: blur(0px);
+      }
+
+      to {
+        filter: blur(10px);
+      }
+    }
+
+    nav.navbar,
+    nav.navbar.bg-dark {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      background: #111111 !important;
+      background-color: #111111 !important;
+      z-index: 1030 !important;
+      padding: 0.65rem 1.5rem !important;
+    }
+
+    .navbar-brand {
+      display: flex !important;
+      align-items: center !important;
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-size: 1.5rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.5px;
+      margin-right: auto !important;
+    }
+
+    nav.navbar .navbar-brand img.navbar-logo {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      border-radius: 50% !important;
+      -webkit-border-radius: 50% !important;
+      object-fit: cover !important;
+      overflow: hidden !important;
+      margin-right: 12px !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
+      display: inline-block !important;
+    }
+
+    .navbar-nav {
+      margin-left: auto !important;
+    }
+
+    .navbar-nav .nav-link {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 0.85rem !important;
+      font-weight: 500 !important;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-left: 20px;
+      padding-right: 0 !important;
+    }
+
+    @media (min-width: 768px) {
+      #myTogglerNav {
+        display: flex !important;
+        width: 100%;
+      }
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #ffffff;
+      background-color: rgba(0, 0, 0, 0.42);
+      padding: 0 20px;
+    }
+
+    .hero-section h1 {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-section p {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 1.25rem;
+      text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .gold-rule {
+      width: 60px;
+      height: 2px;
+      background-color: #C59B27;
+      margin: 1rem auto 0;
+    }
+
+    /* Warm Ivory Main Wrapper matching rooms.html */
+    .home-showcase {
+      background-color: #F8F6F2 !important;
+      padding: 4.5rem 1.5rem 3.5rem !important;
+    }
+
+    .home-showcase .container {
+      max-width: 1220px !important;
+    }
+
+    .content-box {
+      background-color: #FFFFFF !important;
+      border-radius: 12px !important;
+      padding: 3.5rem 4rem !important;
+      margin-bottom: 3.5rem !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07) !important;
+      border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #A67C1E;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .content-box h2 {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      color: #161616 !important;
+      font-size: 2rem !important;
+      margin-bottom: 1.1rem !important;
+    }
+
+    .content-box p {
+      color: #4F4F4F !important;
+      font-size: 0.98rem !important;
+      line-height: 1.85 !important;
+    }
+
+    .content-box p.lead {
+      color: #222222 !important;
+      font-size: 1.08rem !important;
+      line-height: 1.7 !important;
+    }
+
+    /* Inner Room Preview Cards */
+    .room-preview-card {
+      background-color: #F8F6F2 !important;
+      border: 1px solid rgba(0, 0, 0, 0.07) !important;
+      border-radius: 10px !important;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .room-preview-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .room-preview-card img {
+      height: 260px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .room-preview-card .card-body {
+      padding: 2rem !important;
+    }
+
+    .room-preview-card .card-title {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      color: #161616 !important;
+      font-size: 1.55rem !important;
+    }
+
+    .btn-boutique {
+      background-color: #111111 !important;
+      color: #ffffff !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 0.7rem 1.5rem !important;
+      border-radius: 4px !important;
+      border: 1px solid #111111 !important;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+
+    .btn-boutique:hover {
+      background-color: #C59B27 !important;
+      border-color: #C59B27 !important;
+      color: #ffffff !important;
+      text-decoration: none;
+    }
+
+    /* Footer styling */
+    footer.page-footer {
+      background-color: #111111 !important;
+      color: #ffffff !important;
+      margin-top: 0 !important;
+    }
+
+    footer.page-footer a {
+      color: #ffffff !important;
+      margin-right: 15px;
+    }
+
+    @media (max-width: 767px) {
+      nav.navbar,
+      nav.navbar.bg-dark {
+        padding: 0.5rem 1rem !important;
+      }
+
+      .navbar-brand {
+        font-size: 1.2rem !important;
+      }
+
+      nav.navbar .navbar-brand img.navbar-logo {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        margin-right: 8px !important;
+      }
+
+      #myTogglerNav {
+        display: flex !important;
+        width: auto !important;
+      }
+
+      .navbar-nav {
+        flex-direction: row !important;
+      }
+
+      .navbar-nav .nav-link {
+        font-size: 0.72rem !important;
+        letter-spacing: 0.8px;
+        margin-left: 10px !important;
+        padding: 0.25rem 0 !important;
+      }
+
+      .hero-section h1 {
+        font-size: 2.1rem !important;
+      }
+
+      .hero-section p {
+        font-size: 1rem !important;
+      }
+
+      .home-showcase {
+        padding: 2.5rem 1rem 1.5rem !important;
+      }
+
+      .content-box {
+        padding: 2.25rem 1.75rem !important;
+      }
+
+      .content-box h2 {
+        font-size: 1.65rem !important;
+      }
+
+      .content-box .col-sm-6 {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="bg-image"></div>
+
+  <nav class="navbar bg-dark navbar-dark navbar-expand-md fixed-top">
+    <div class="container-fluid px-0">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/suite logo.jpg" alt="Kaamulan Suites Logo" class="navbar-logo">
+        Kaamulan Suites
+      </a>
+
+      <div class="collapse navbar-collapse show" id="myTogglerNav">
+        <div class="navbar-nav ml-auto">
+          <a class="nav-item nav-link active" href="index.html">Home</a>
+          <a class="nav-item nav-link" href="rooms.html">Rooms</a>
+          <a class="nav-item nav-link" href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <h1>Welcome to Kaamulan Suites</h1>
+    <p class="lead mt-2">A Place to Stay and Relax in Malaybalay, Bukidnon</p>
+    <div class="gold-rule"></div>
+  </header>
+
+  <main class="home-showcase">
+    <div class="container">
+
+      <!-- Snacks & Refreshments Section -->
+      <div class="content-box">
+        <div class="row align-items-center">
+          <div class="col-md-6 pr-md-4 pb-4 pb-md-0">
+            <span class="section-kicker">Guest Convenience</span>
+            <h2>Snacks &amp; Refreshments Available</h2>
+            <p class="lead mb-0">
+              Satisfy your cravings during your stay with our selection of delicious snacks and refreshing beverages,
+              available for purchase. Enjoy convenient treats whenever you need a quick bite or a refreshing drink.
+            </p>
+          </div>
+
+          <div class="col-md-6">
+            <img class="w-100 rounded" src="images/hotel-lobby.jpg" alt="Hotel lobby"
+              style="min-height: 300px; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Rooms Preview Section -->
+      <div class="content-box mb-0">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Accommodations</span>
+          <h2 class="mb-2">Our Rooms</h2>
+          <div class="gold-rule"></div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-6 mb-4 mb-sm-0">
+            <section class="card room-preview-card h-100">
+              <img class="card-img-top img-fluid" src="images/dinning-room.jpg" alt="Family Room">
+              <div class="card-body d-flex flex-column">
+                <span class="section-kicker">Group &amp; Family</span>
+                <h3 class="card-title py-1">Family Room</h3>
+                <p class="card-text">
+                  Enjoy a spacious and welcoming retreat designed for families and groups. The Family Room offers a
+                  comfortable setting where everyone can relax, unwind, and create memorable moments together during their
+                  stay.
+                </p>
+                <div class="mt-auto pt-3">
+                  <a href="rooms.html" class="btn-boutique">Read more</a>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-sm-6">
+            <section class="card room-preview-card h-100">
+              <img class="card-img-top img-fluid" src="images/rooms-header.jpg" alt="Deluxe Room">
+              <div class="card-body d-flex flex-column">
+                <span class="section-kicker">Cozy &amp; Practical</span>
+                <h3 class="card-title py-1">Deluxe Room</h3>
+                <p class="card-text">
+                  Relax in a warm and comfortable room thoughtfully arranged with two beds, making it an ideal choice for
+                  couples, friends, or traveling companions. Enjoy a peaceful space designed for convenience, rest, and a
+                  pleasant stay.
+                </p>
+                <div class="mt-auto pt-3">
+                  <a href="rooms.html" class="btn-boutique">Read more</a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="page-footer font-small text-center text-md-left">
+    <div class="container py-5">
+      <div class="row">
+
+        <div class="col-md-4 mx-auto">
+          <h3 class="font-weight-bold text-uppercase mt-3 mb-4">Address</h3>
+          <div>
+            <p>Abello-Tabios Street</p>
+            <p>Malaybalay, Bukidnon, Philippines</p>
+            <a href="contact.html"><small>Get direction</small></a>
+          </div>
+        </div>
+
+        <hr class="clearfix w-100 d-md-none">
+
+        <div class="col-md-4 mx-auto">
+          <h3 class="font-weight-bold text-uppercase mt-3 mb-4">Reservation</h3>
+          <div>
+            <p>Phone: 0917 144 8467</p>
+            <p>Email: kaamulansuites@gmail.com</p>
+          </div>
+        </div>
+
+        <hr class="clearfix w-100 d-md-none">
+
+        <div class="col-md-4 mx-auto">
+          <h3 class="font-weight-bold text-uppercase mt-3 mb-4">Follow Us</h3>
+
+          <div class="icons d-flex justify-content-center justify-content-md-start mx-5 mx-md-0">
+            <a href="https://www.facebook.com/mykaamulansuites" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="fab fa-facebook-square fa-lg"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
